@@ -1,0 +1,13 @@
+name: SoraGuard
+version: ${project.version}
+main: vn.soramc.soraguard.SoraGuardPlugin
+api-version: '1.21'
+author: SoraMC
+description: Lightweight Anti-OP, Anti-Escalation, Anti-Clear and Anti-EcoWipe security guard.
+softdepend:
+  - LuckPerms
+commands:
+  soraguard:
+    description: Quan ly bao mat SoraGuard (Chi danh cho Owner).
+    aliases: [sg, guard]
+    usage: /soraguard <unban|list|status|reload>

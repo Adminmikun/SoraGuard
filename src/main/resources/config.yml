@@ -1,0 +1,152 @@
+# ============================================================
+# SoraGuard v1.0.0 - Cau hinh bao mat SoraMC
+# Luu y: So khop ten nguoi choi khong phan biet hoa/thuong.
+# ============================================================
+
+security:
+  # Danh sach Owner: Toan quyen cap/tuoc OP, dung clear*, chinh kinh te,
+  # va la nhung nguoi DUY NHAT duoc go Security Ban (chan ca Console unban).
+  owners:
+    - "_zjuq"
+    - "Mikundz"
+
+  # Danh sach Admin: Duoc phep giu OP va dung moi lenh binh thuong,
+  # nhung bi chan cap OP/quyen ngang OP, chan clear*, chan xoa kinh te/PlayerPoints ve 0.
+  admins:
+    - "Keran1234"
+    - "Lunaria_"
+
+# ------------------------------------------------------------
+# 1. ANTI-OP & CHONG CAP QUYEN NGANG OP (SECURITY BAN KEP)
+# ------------------------------------------------------------
+anti-op:
+  enabled: true
+
+  # Chan luon lenh cap OP / cap quyen cam chay tu Console (chong backdoor muon Console)
+  block-console-escalation: true
+
+  # Quet OP dinh ky (so giay) de bat backdoor goi thang code player.setOp(true)
+  watchdog-interval-seconds: 2
+
+  # Lenh cap OP -> Ngoai Owner se De-OP & Security Ban CA 2 (nguoi cap + nguoi nhan)
+  op-grant-commands:
+    - "op"
+
+  # Lenh tuoc OP -> Ngoai Owner chi chan + canh bao (khong ban oan muc tieu)
+  op-revoke-commands:
+    - "deop"
+
+  # Lenh quan ly quyen (LuckPerms / perms)
+  permission-commands:
+    - "lp"
+    - "luckperms"
+    - "lpb"
+    - "lpv"
+    - "perm"
+    - "perms"
+    - "permissions"
+
+  # Danh sach quyen ngang OP bi cam cap (bat ca qua lenh lan LuckPerms API)
+  forbidden-permissions:
+    - "*"
+    - "essentials.*"
+    - "luckperms.*"
+    - "group.owner"
+    - "group.admin"
+
+  # Ten group cap cao cam gan qua /lp user <player> parent set/add <group>
+  forbidden-groups:
+    - "owner"
+    - "admin"
+
+  # Chan go Security Ban tu Console lan in-game (chi Owner dung /soraguard unban)
+  protected-unban-commands:
+    - "pardon"
+    - "pardon-ip"
+    - "unban"
+    - "unbanip"
+    - "unban-ip"
+
+# ------------------------------------------------------------
+# 2. CHONG CLEAR* (XOA DO TOAN SERVER / NGUOI KHAC)
+# ------------------------------------------------------------
+anti-clear:
+  enabled: true
+  block-from-console: false
+  # true = cam sach moi lenh clear ngoai Owner
+  # false = cho Admin tu /clear do minh, chi cam /clear <nguoi khac> hoac /clear * / @a
+  block-all: true
+  commands:
+    - "clear"
+    - "eclear"
+    - "ci"
+    - "eci"
+    - "clearinventory"
+    - "eclearinventory"
+    - "clearinvent"
+    - "eclearinvent"
+
+# ------------------------------------------------------------
+# 3. CHONG XOA KINH TE (** / RESET / SET 0) & PLAYERPOINTS VE 0
+# ------------------------------------------------------------
+anti-eco-wipe:
+  enabled: true
+  block-from-console: false
+
+  # EssentialsX / Vault Economy
+  eco-commands:
+    - "eco"
+    - "eeco"
+    - "economy"
+    - "eeconomy"
+  block-eco-targets:
+    - "**"
+    - "*"
+    - "@a"
+    - "@e"
+    - "all"
+  block-eco-actions:
+    - "reset"
+  block-eco-set-zero: true
+
+  # PlayerPoints / SoraCoin
+  points-commands:
+    - "points"
+    - "playerpoints"
+    - "p"
+    - "soracoin"
+    - "coin"
+  block-points-targets:
+    - "**"
+    - "*"
+    - "@a"
+    - "all"
+  block-points-actions:
+    - "reset"
+    - "resetall"
+  block-points-set-zero: true
+
+# ------------------------------------------------------------
+# 4. DISCORD WEBHOOK CANH BAO (TUY CHON)
+# ------------------------------------------------------------
+discord:
+  enabled: false
+  webhook-url: ""
+  server-name: "SoraMC"
+
+# ------------------------------------------------------------
+# 5. THONG BAO TRONG GAME
+# ------------------------------------------------------------
+messages:
+  prefix: "&8[&cSoraGuard&8] &r"
+  owner-only: "&cChi co Owner moi duoc phep su dung lenh nay."
+  console-unban-blocked: "&c[SoraGuard] Console KHONG duoc phep go Security Ban! Chi Owner dang online moi duoc dung /soraguard unban."
+  blocked-deop: "&cBan khong co quyen su dung /deop."
+  blocked-clear: "&cLenh xoa tui do (clear*) bi khoa boi SoraGuard. Chi Owner moi duoc dung."
+  blocked-eco-wipe: "&cHanh dong xoa kinh te / set ve 0 bi khoa boi SoraGuard. Chi Owner moi duoc dung."
+  blocked-points-wipe: "&cHanh dong xoa PlayerPoints / set ve 0 bi khoa boi SoraGuard. Chi Owner moi duoc dung."
+  security-ban-kick: |
+    &c&l[SORAGUARD - SECURITY BAN]
+    &fTai khoan cua ban da bi khoa bao mat vinh vien.
+    &7Ly do: &e%reason%
+    &7Chi co &cOwner &7moi co quyen go lenh khoa nay.
